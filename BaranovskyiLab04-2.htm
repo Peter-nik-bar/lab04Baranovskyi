@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <META charset="utf-8">
+  <META name="viewport" content="width=device-width,initial-scale=1">
+  <TITLE>BaranovskyiLab04-2.htm — Горизонтальні рядки з рухомим текстом</TITLE>
+  <style>
+    :root{
+      --row-height: 64px;
+      --gap: 10px;
+      --font: 20px/1.1 "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body{
+      margin:20px;
+      font: var(--font);
+      background:#f4f6f8;
+      color:#222;
+    }
+
+    .row-wrap{
+      width:100%;
+      overflow:hidden;
+      height:var(--row-height);
+      display:flex;
+      align-items:center;
+      padding:0 12px;
+      box-sizing:border-box;
+      margin-bottom:var(--gap);
+      border-radius:8px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .track{
+      white-space:nowrap;
+      display:inline-block;
+      will-change:transform;
+      cursor:default;
+    }
+
+    /* стилі тексту для кожного рядка */
+    .t-bold  { font-weight:700; letter-spacing:0.6px; }
+    .t-italic{ font-style:italic; font-family:'Georgia',serif; }
+    .t-uppercase{ text-transform:uppercase; font-weight:600; }
+    .t-shadow{ text-shadow:0 1px 2px rgba(0,0,0,0.2); font-weight:600; }
+    .t-monospace{ font-family:'Courier New',monospace; font-size:0.95em; }
+
+    /* 1. КОЛИВАННЯ (вліво-вправо) */
+    .row1{ background:#ffdede; }
+    .row1 .track{
+      animation:sway 1.8s ease-in-out infinite alternate;
+      padding-left:8px;
+    }
+    @keyframes sway{
+      from{ transform:translateX(-24px); }
+      to{ transform:translateX(24px); }
+    }
+
+    /* 2. ПРОБІГАЄ СПРАВА НАЛІВО ТА ПОВТОРЮЄТЬСЯ */
+    .row2{ background:#e8f7ff; }
+    .row2 .track{ animation:marquee-ltr-to-rtl 8s linear infinite; }
+    @keyframes marquee-ltr-to-rtl{
+      from{ transform:translateX(100%); }
+      to{ transform:translateX(-100%); }
+    }
+
+    /* 3. ПРОБІГАЄ ЗЛІВА НАПРАВО ТА ЗУПИНЯЄТЬСЯ */
+    .row3{ background:#eaffee; }
+    .row3 .track{ animation:run-left-to-right 6s linear forwards; }
+    @keyframes run-left-to-right{
+      from{ transform:translateX(-100%); }
+      to{ transform:translateX(0%); }
+    }
+
+    /* 4. ДВА РЯДКИ З РІЗНИМИ РЕЖИМАМИ ЗАПІЗНЕННЯ */
+    .row4{ background:#fff5e6; }
+    .row5{ background:#f0e9ff; }
+
+    .row4 .track{ animation:slow-marquee 10s linear infinite; animation-delay:0s; }
+    .row5 .track{ animation:slow-marquee 10s linear infinite; animation-delay:2.5s; opacity:0.95; }
+    @keyframes slow-marquee{
+      from{ transform:translateX(100%); }
+      to{ transform:translateX(-100%); }
+    }
+
+    .track:hover{ animation-play-state:paused; }
+    .track span{ padding:0 14px; display:inline-block; }
+
+    @media(max-width:520px){
+      :root{ --row-height:52px; }
+      .track{ font-size:16px; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Лабораторна робота 4.1 — Горизонтальні рядки з рухомим текстом</h2>
+
+  <div class="row-wrap row1">
+    <div class="track t-bold"> 
+      <span>1) Сонце сходить і заходить — життя коливається, як маятник часу.</span>
+    </div>
+  </div>
+
+  <div class="row-wrap row2">
+    <div class="track t-italic">
+      <span>2) Плин думок рухається, як вітер — справа наліво, знов і знов.</span>
+    </div>
+  </div>
+
+  <div class="row-wrap row3">
+    <div class="track t-uppercase">
+      <span>3) ВІРА В УСПІХ ПРИХОДИТЬ ЗЛІВА І ЗУПИНЯЄТЬСЯ В СЕРЦІ.</span>
+    </div>
+  </div>
+
+  <div class="row-wrap row4">
+    <div class="track t-shadow">
+      <span>4) Терпіння рухається повільно, але впевнено — без запізнення.</span>
+      <span> • Повільна ріка знань • </span>
+    </div>
+  </div>
+
+  <div class="row-wrap row5">
+    <div class="track t-monospace">
+      <span>5) ...Час запізнюється на кілька секунд — але він усе одно приходить.</span>
+      <span> • Думка в ритмі коду • </span>
+    </div>
+  </div>
+
+  <p style="font-size:0.9rem;color:#555">Наведіть курсор, щоб поставити анімацію на паузу. Натисніть на третій рядок, щоб перезапустити його рух.</p>
+
+  <script>
+    document.querySelector('.row3 .track').addEventListener('click', function(){
+      const el=this; el.style.animation='none'; void el.offsetWidth; el.style.animation='run-left-to-right 6s linear forwards';
+    });
+  </script>
+</body>
+</html>

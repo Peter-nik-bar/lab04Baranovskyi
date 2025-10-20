@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BaranovskyiLab04-3</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;background:#111}
+    .page{display:flex;flex-direction:column;height:100vh;gap:10px;padding:10px}
+
+   
+    .band{position:relative;overflow:hidden;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.6);height:50%;display:flex;align-items:center;justify-content:center}
+    .band .label{position:absolute;left:10px;top:6px;font-weight:600;color:rgba(255,255,255,0.9);font-size:14px;z-index:2}
+
+    .track{position:relative;display:flex;flex-direction:column;gap:20px;padding:20px;will-change:transform}
+    .item{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,0.5)}
+    .item .icon{width:80px;height:80px;flex:0 0 80px;display:inline-grid;place-items:center;border-radius:10px;background:rgba(255,255,255,0.06);font-size:40px}
+
+    @keyframes oscillate {
+      0%{transform:translateX(0)}25%{transform:translateX(-10px)}50%{transform:translateX(0)}75%{transform:translateX(10px)}100%{transform:translateX(0)}
+    }
+    .oscillate{animation:oscillate 2.2s ease-in-out infinite}
+
+    @keyframes upLoop{0%{transform:translateY(100%)}100%{transform:translateY(-100%)}}
+    .up-loop{animation:upLoop linear infinite}
+
+    @keyframes downHold{0%{transform:translateY(-100%)}60%{transform:translateY(0%)}90%{transform:translateY(0%)}100%{transform:translateY(-100%)}}
+    .down-hold{animation:downHold steps(60,end) infinite}
+
+    .css-stagger .track{animation:upLoop 9s linear infinite}
+    .css-stagger .item{animation:oscillate 1.8s ease-in-out infinite}
+    .css-stagger .item:nth-child(1){animation-delay:0s}
+    .css-stagger .item:nth-child(2){animation-delay:0.3s}
+    .css-stagger .item:nth-child(3){animation-delay:0.6s}
+    .css-stagger .item:nth-child(4){animation-delay:0.9s}
+
+    .js-random .track{animation:upLoop 10s linear infinite}
+    .js-random .item{animation:oscillate 1.6s ease-in-out infinite}
+
+    .b1{background:linear-gradient(90deg,#254e58,#1b3b3f)}
+    .b2{background:linear-gradient(90deg,#5d2a7a,#3a1850)}
+    .b3{background:linear-gradient(90deg,#5a7a2a,#3f5a18)}
+    .b4{background:linear-gradient(90deg,#863a2f,#5a1f1a)}
+    .b5{background:linear-gradient(90deg,#2b4b86,#11294a)}
+
+    .track.tall{padding-bottom:80px}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="band b1">
+      <div class="label">1 — Коливання тексту й рисунків (безперервно)</div>
+      <div class="track up-loop tall" style="animation-duration:8s">
+        <div class="item oscillate"><div class="icon">🌊</div>Текст A</div>
+        <div class="item oscillate"><div class="icon">🛰️</div>Рисунок B</div>
+        <div class="item oscillate"><div class="icon">✈️</div>Текст C</div>
+        <div class="item oscillate"><div class="icon">🌊</div>Текст A</div>
+        <div class="item oscillate"><div class="icon">🛰️</div>Рисунок B</div>
+        <div class="item oscillate"><div class="icon">✈️</div>Текст C</div>
+      </div>
+    </section>
+
+    <section class="band b2">
+      <div class="label">2 — Знизу до гори; з'являється знову</div>
+      <div class="track up-loop" style="animation-duration:6s">
+        <div class="item"><div class="icon">🌱</div>Рисунок 1</div>
+        <div class="item"><div class="icon">🍂</div>Рисунок 2</div>
+        <div class="item"><div class="icon">🍁</div>Рисунок 3</div>
+        <div class="item"><div class="icon">🌱</div>Рисунок 1</div>
+        <div class="item"><div class="icon">🍂</div>Рисунок 2</div>
+        <div class="item"><div class="icon">🍁</div>Рисунок 3</div>
+      </div>
+    </section>
+
+    <section class="band b3">
+      <div class="label">3 — Зверху до низу з зупинкою у границі</div>
+      <div class="track down-hold" style="animation-duration:6s">
+        <div class="item"><div class="icon">☀️</div>Рисунок A</div>
+        <div class="item"><div class="icon">🌙</div>Рисунок B</div>
+        <div class="item"><div class="icon">⭐</div>Рисунок C</div>
+      </div>
+    </section>
+
+    <section class="band b4 css-stagger">
+      <div class="label">4 — Текст з CSS-стаггером (різні затримки)</div>
+      <div class="track tall" style="animation-duration:9s">
+        <div class="item"><div class="icon">🔔</div>Повідомлення 1</div>
+        <div class="item"><div class="icon">📢</div>Повідомлення 2</div>
+        <div class="item"><div class="icon">💬</div>Повідомлення 3</div>
+        <div class="item"><div class="icon">📨</div>Повідомлення 4</div>
+        <div class="item"><div class="icon">🔔</div>Повідомлення 1</div>
+        <div class="item"><div class="icon">📢</div>Повідомлення 2</div>
+      </div>
+    </section>
+
+    <section class="band b5 js-random">
+      <div class="label">5 — Текст з JS-режимом затримки (інший режим)</div>
+      <div class="track tall" style="animation-duration:10s">
+        <div class="item"><div class="icon">⚙️</div>Запис A</div>
+        <div class="item"><div class="icon">🔭</div>Запис B</div>
+        <div class="item"><div class="icon">🧭</div>Запис C</div>
+        <div class="item"><div class="icon">🧩</div>Запис D</div>
+        <div class="item"><div class="icon">⚙️</div>Запис A</div>
+        <div class="item"><div class="icon">🔭</div>Запис B</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function(){
+      const band5 = document.querySelector('.js-random');
+      if(!band5) return;
+      const items = band5.querySelectorAll('.item');
+      items.forEach((it, idx)=>{
+        const base = 0.15 * idx;
+        const jitter = (Math.random()-0.5)*0.6;
+        const delay = Math.max(0, (base + jitter).toFixed(2));
+        it.style.animationDelay = delay + 's';
+        it.style.transform = `translateY(${idx * 10}px)`;
+      });
+      document.querySelectorAll('.band').forEach(b => {
+        b.addEventListener('mouseenter', ()=>{ b.querySelectorAll('.track').forEach(t=>t.style.animationPlayState='paused'); });
+        b.addEventListener('mouseleave', ()=>{ b.querySelectorAll('.track').forEach(t=>t.style.animationPlayState='running'); });
+      });
+    })();
+  </script>
+</body>
+</html>
